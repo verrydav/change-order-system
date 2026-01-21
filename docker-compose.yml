@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:15
+    container_name: changeorder-db
+    environment:
+      POSTGRES_DB: changeorder
+      POSTGRES_USER: changeorder
+      POSTGRES_PASSWORD: changeorder
+    ports:
+      - "5432:5432"
+    volumes:
+      - changeorder_pgdata:/var/lib/postgresql/data
+volumes:
+  changeorder_pgdata:
